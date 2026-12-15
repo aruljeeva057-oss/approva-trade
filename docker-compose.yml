@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: approva-trade-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: approva_trade
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: local_dev_password_change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - approva_trade_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d approva_trade"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  approva_trade_postgres_data:
