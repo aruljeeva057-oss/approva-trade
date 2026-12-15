@@ -19,7 +19,7 @@ async fn main() {
     let app = Router::new().route("/health", get(health))
         .layer(CorsLayer::permissive()).layer(TraceLayer::new_for_http());
     let port = env::var("PORT").ok().and_then(|v| v.parse::<u16>().ok()).unwrap_or(8080);
-    let address = SocketAddr::from(([127, 0, 0, 1], port));
+    let address = SocketAddr::from(([0, 0, 0, 0], port));
     let listener = tokio::net::TcpListener::bind(address).await.expect("failed to bind API listener");
     tracing::info!("APPROVA TRADE API listening on http://{address}");
     axum::serve(listener, app).await.expect("API server failed");
