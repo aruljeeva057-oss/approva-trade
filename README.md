@@ -2,7 +2,7 @@
 
 **Smarter Stock Market Decisions, Powered by AI.**
 
-APPROVA TRADE is an India-focused stock-market intelligence and trading-learning platform for NSE and BSE users. It is designed to help people understand companies, market information, portfolio risk and trading concepts. The initial release focuses on a secure foundation; market data, AI analysis, subscriptions and paper trading will be added in staged releases.
+APPROVA TRADE is an India-focused stock-market intelligence and trading-learning platform for NSE and BSE users. It is designed to help people understand companies, market information, portfolio risk and trading concepts.
 
 ## Product principles
 
@@ -15,42 +15,75 @@ APPROVA TRADE is an India-focused stock-market intelligence and trading-learning
 
 ## Current status
 
-**Phase 1 — foundation:** repository structure, initial React/TypeScript client, Rust/Axum API health endpoint, configuration example and architecture/security documentation.
+**Implemented foundation:** React/TypeScript frontend, Rust/Axum API, PostgreSQL user migration, registration/login endpoints, Argon2 password hashing, 12-hour JWT sessions, frontend auth forms, and project documentation.
 
-Not yet implemented: production authentication, database migrations, live market data, AI analysis, paper-trading engine, payment processing, alerts and premium entitlements. Do not treat placeholder screens or sample configuration as working services.
+**Not yet implemented:** email verification, password reset, refresh-token rotation, login rate limiting, authenticated profile endpoints, live market data, AI analysis, paper-trading engine, payment processing, alerts and premium entitlements. Do not treat planned features as working services.
 
-## Planned stack
+## Technology
 
 - Frontend: React, TypeScript, Vite
 - Backend: Rust, Axum, Tokio
-- Database: PostgreSQL (introduced with migrations in the persistence phase)
-- Integrations: provider interfaces with explicit configuration and transparent data timestamps
+- Database: PostgreSQL
+- Authentication: Argon2 password hashing and signed JWT bearer tokens
 
 ## Local development
 
-### Backend
+### 1. Start PostgreSQL
+
+A local PostgreSQL service is required. If Docker is installed, from the repository root run:
+
+```bash
+docker compose up -d postgres
+```
+
+This starts a local database on port 5432. It does not create any paid cloud service.
+
+### 2. Configure the backend
+
+Copy the root environment example into the backend folder:
+
+```bash
+cp .env.example backend/.env
+```
+
+Edit `backend/.env` and set a strong `JWT_SECRET` (at least 32 characters). The example database URL is configured for the included local Docker PostgreSQL service.
+
+### 3. Run the backend
+
 ```bash
 cd backend
 cargo run
 ```
-The API listens on `http://127.0.0.1:8080` by default. Check `GET /health`.
 
-### Frontend
+The API listens on `http://localhost:8080`. On startup it connects to PostgreSQL and applies the initial users migration.
+
+Available endpoints:
+- `GET /health`
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+
+### 4. Run the frontend
+
+Open a second terminal:
+
 ```bash
 cd frontend
+cp .env.example .env.local
 npm install
 npm run dev
 ```
-The Vite development server prints its local URL. Set `VITE_API_BASE_URL` when the API is hosted elsewhere.
+
+Open the local URL printed by Vite (normally `http://localhost:5173`). Registration and login require the backend and PostgreSQL to be running.
 
 ## Plans
 
 | Feature | FREE — ₹0 | PREMIUM — ₹10/month |
 |---|---:|---:|
-| Account and basic market dashboard | Planned | Included |
-| Company profiles and basic analysis | Planned | Included |
+| Account | Available | Available |
+| Basic market dashboard | Planned | Included when released |
+| Company profiles and basic analysis | Planned | Included when released |
 | Basic AI usage | Limited, planned | Higher limits, planned |
-| Watchlist and learning centre | Planned | Included |
+| Watchlist and learning centre | Planned | Included when released |
 | Paper trading and simulation | Planned | Advanced analytics, planned |
 | Advanced reports, comparisons and alerts | — | Planned |
 
@@ -64,7 +97,7 @@ APPROVA TRADE is an educational and market-information product, not a broker. It
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [API documentation](docs/API_DOCUMENTATION.md)
-- [Database schema plan](docs/DATABASE_SCHEMA.md)
+- [Database schema](docs/DATABASE_SCHEMA.md)
 - [Environment variables](docs/ENVIRONMENT_VARIABLES.md)
 - [Security](docs/SECURITY.md)
 - [Deployment](docs/DEPLOYMENT.md)
