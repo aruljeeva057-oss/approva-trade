@@ -45,3 +45,38 @@
 .dashboard-shell footer{display:flex;justify-content:space-between;gap:15px;text-align:left}
 @media(max-width:850px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.learning-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.dashboard-heading{align-items:flex-start;flex-direction:column;padding-top:24px}.demo-profile{align-self:flex-start}.dashboard-grid{grid-template-columns:1fr 1fr;gap:9px}.dashboard-card{padding:15px}.dashboard-card>strong{font-size:19px}.card-label{font-size:10px}.learning-grid{grid-template-columns:1fr}.section-heading h2{font-size:19px}.demo-banner strong{font-size:9px}.demo-banner span{font-size:10px}.dashboard-shell footer{flex-direction:column;text-align:center}.assistant-panel{padding:18px}}
+
+
+/* Early preview improvements */
+.explore-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px auto 20px;
+  padding: 13px 22px;
+  border-radius: 9px;
+  background: #8be0a9;
+  color: #0b1712;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+.explore-button:hover {
+  background: #a5edbc;
+  transform: translateY(-2px);
+}
+.explore-button:focus-visible {
+  outline: 3px solid #edf5ef;
+  outline-offset: 4px;
+}
+.market-data-notice {
+  max-width: 620px;
+  margin: 12px auto 0;
+  color: #d9c58e;
+  font-size: 11px;
+  line-height: 1.7;
+}
+#platform-features {
+  scroll-margin-top: 24px;
+}
