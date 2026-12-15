@@ -11,7 +11,7 @@ export default function App() {
   return (
     <main className="page-shell">
       <nav className="topbar">
-        <a className="brand" href="/"><span className="brand-mark">A</span> APPROVA <b>TRADE</b></a>
+        <a className="brand" href="/"><span className="brand-mark">A</span> APRAVA <b>TRADE</b></a>
         <span className="status"><i /> Early preview</span>
       </nav>
       <section className="hero">
@@ -24,7 +24,7 @@ export default function App() {
       <section className="auth-panel" aria-label="Preview information">
         <div className="auth-heading">
           <div className="feature-icon"><ShieldCheck size={20} /></div>
-          <div><h2>Welcome to the early preview</h2><p>APPROVA TRADE is under active development.</p></div>
+          <div><h2>Welcome to the early preview</h2><p>APRAVA TRADE is under active development.</p></div>
         </div>
         <div className="signed-in">
           <strong>Online accounts coming soon</strong>
