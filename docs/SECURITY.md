@@ -1,13 +1,24 @@
 # Security baseline
 
-- Do not commit secrets, access tokens, private keys or real customer data.
-- Hash passwords with a modern password-hashing algorithm (Argon2id preferred) when authentication is implemented.
-- Validate inputs and enforce authorization and subscription entitlements in the API.
-- Apply rate limits to authentication, AI and payment-facing routes before public launch.
-- Verify payment webhook signatures, reject replayed events and make processing idempotent.
-- Use HTTPS in production, restrictive CORS origins, secure cookies or carefully managed bearer tokens, and security headers.
-- Avoid logging passwords, tokens, full payment payloads or sensitive personal data.
-- Keep dependencies updated and run tests, formatting and vulnerability checks in CI.
-- Provide account deletion/data-retention processes before onboarding real users.
+## Implemented in the current foundation
 
-The initial API currently uses permissive CORS for local scaffolding only. Replace it with an explicit production allowlist before deployment.
+- Registration and login endpoints use PostgreSQL.
+- Passwords are hashed with Argon2id defaults; plaintext passwords are not stored.
+- Login errors do not reveal whether an email address exists.
+- New accounts receive the FREE plan on the server.
+- JWT bearer tokens expire after 12 hours.
+- CORS uses one configured frontend origin instead of a wildcard.
+- Secrets are read from environment variables and are not committed.
+
+## Required before public production launch
+
+- Add rate limiting and abuse protection to registration and login.
+- Add email verification, password reset, refresh-token rotation/revocation and account deletion.
+- Add authentication middleware and authorization before creating user-specific routes.
+- Add security headers, HTTPS-only deployment and production secret management.
+- Consider breached-password checks and stronger email validation.
+- Add audit logging for security-sensitive events without logging secrets.
+- Add dependency auditing, CI tests, backup/restore checks and incident response procedures.
+- Review privacy, data retention and applicable Indian regulatory requirements.
+
+Never commit passwords, access tokens, private keys, API keys or real customer data. Do not store raw passwords or payment credentials. The API currently has no real-money trading functionality.
